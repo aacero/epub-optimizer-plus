@@ -30,6 +30,12 @@ const config = {
     quality: [0.6, 0.8],
   },
 
+  // Image downscaling options
+  imageDownscaleOptions: {
+    maxWidth: 1600,
+    maxHeight: 1600,
+  },
+
   // Archive options
   archiveOptions: {
     zlib: { level: 9 },

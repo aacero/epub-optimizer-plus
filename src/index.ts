@@ -59,7 +59,7 @@ async function optimizeEPUB(): Promise<{ success: boolean; input: string; output
     console.log("🖼️  Optimized SVG files");
 
     // 6. Downscale large images
-    await downscaleImages(args.temp, 1600);
+    await downscaleImages(args.temp, args.maxWidth, args.maxHeight);
     console.log("🖼️  Downscaled large images");
 
     // 7. Optimize images

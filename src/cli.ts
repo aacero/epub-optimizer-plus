@@ -45,6 +45,16 @@ function parseArguments(): Promise<Args> {
         type: "array",
         default: config.pngOptions.quality,
       })
+      .option("max-width", {
+        describe: "Maximum image width in pixels (for downscaling)",
+        type: "number",
+        default: config.imageDownscaleOptions.maxWidth,
+      })
+      .option("max-height", {
+        describe: "Maximum image height in pixels (for downscaling)",
+        type: "number",
+        default: config.imageDownscaleOptions.maxHeight,
+      })
       .option("clean", {
         describe: "Clean temporary files after processing",
         type: "boolean",
@@ -57,6 +67,14 @@ function parseArguments(): Promise<Args> {
       .example(
         "pnpm build -i input.epub -o output.epub --jpg-quality 85 --png-quality 0.8",
         "Custom image settings"
+      )
+      .example(
+        "pnpm build -i input.epub -o output.epub --max-width 1200 --max-height 1200",
+        "Custom image dimensions"
+      )
+      .example(
+        "pnpm build -i input.epub -o output.epub --max-width 1600 --max-height 1400",
+        "Custom non-square dimensions"
       )
       .help()
       .alias("help", "h")
